@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ハノイの塔</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game" aria-labelledby="game-title">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Tower of Hanoi</p>
+          <h1 id="game-title">ハノイの塔</h1>
+        </div>
+        <div class="stats" aria-label="ゲーム状況">
+          <div class="stat">
+            <span>手数</span>
+            <strong id="move-count">0</strong>
+          </div>
+          <div class="stat">
+            <span>最短</span>
+            <strong id="minimum-moves">7</strong>
+          </div>
+          <div class="stat">
+            <span>時間</span>
+            <strong id="timer">00:00</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="control-panel" aria-label="設定">
+        <label class="difficulty-control" for="disk-count">
+          <span>円盤</span>
+          <select id="disk-count">
+            <option value="3">3枚</option>
+            <option value="4">4枚</option>
+            <option value="5" selected>5枚</option>
+            <option value="6">6枚</option>
+            <option value="7">7枚</option>
+            <option value="8">8枚</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button id="undo-button" type="button" disabled>戻す</button>
+          <button id="reset-button" type="button">リセット</button>
+        </div>
+      </section>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="ハノイの塔ゲーム盤">
+          <button class="tower" type="button" data-tower="0" aria-label="左の棒">
+            <span class="landing-glow"></span>
+            <span class="peg"></span>
+            <span class="base"></span>
+          </button>
+          <button class="tower" type="button" data-tower="1" aria-label="中央の棒">
+            <span class="landing-glow"></span>
+            <span class="peg"></span>
+            <span class="base"></span>
+          </button>
+          <button class="tower" type="button" data-tower="2" aria-label="右の棒">
+            <span class="landing-glow"></span>
+            <span class="peg"></span>
+            <span class="base"></span>
+          </button>
+        </div>
+      </section>
+
+      <p id="message" class="sr-only" aria-live="polite"></p>
+    </main>
+
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+    <div id="win-modal" class="modal" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <p class="eyebrow">Clear</p>
+        <h2 id="win-title">クリア!</h2>
+        <p id="win-summary"></p>
+        <button id="play-again-button" type="button">もう一度</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
